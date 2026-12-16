@@ -62,6 +62,17 @@ export default {
       items.push(item); await writeJson(env.MEDIA_BUCKET,"data/media.json",items);
       return json({item},201);
     }
+    if (path.startsWith("/api/media/") && request.method === "PUT") {
+      const id = decodeURIComponent(path.slice("/api/media/".length));
+      const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
+      const index = items.findIndex(x=>x.id===id); if (index < 0) return json({error:"İçerik bulunamadı"},404);
+      const body = await request.json().catch(()=>({}));
+      if (typeof body.title === "string") items[index].title = body.title.slice(0,120);
+      if (typeof body.cover === "string") items[index].cover = body.cover.slice(0,500);
+      if (body.move === "up" && index > 0) [items[index-1],items[index]] = [items[index],items[index-1]];
+      if (body.move === "down" && index < items.length-1) [items[index+1],items[index]] = [items[index],items[index+1]];
+      await writeJson(env.MEDIA_BUCKET,"data/media.json",items); return json({ok:true,items});
+    }
     if (path.startsWith("/api/media/") && request.method === "DELETE") {
       const id = decodeURIComponent(path.slice("/api/media/".length));
       const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
