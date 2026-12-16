@@ -35,7 +35,7 @@ export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, {headers:cors});
     const url = new URL(request.url), path = url.pathname;
-    if (!path.startsWith("/api/")) return json({error:"Not found"},404);
+    if (!path.startsWith("/api/") && !path.startsWith("/media/")) return json({error:"Not found"},404);
     if (!env.MEDIA_BUCKET) return json({error:"R2 MEDIA_BUCKET binding is missing"},503);
     if (path === "/api/login" && request.method === "POST") {
       const body = await request.json().catch(()=>({}));
