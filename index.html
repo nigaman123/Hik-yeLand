@@ -104,7 +104,71 @@ body:after{
 }
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
 
-</style></head><body>
+
+/* Yeni arka plan: net neon halkalar ve gözle görülür hareketli ışık şeritleri */
+body{background:#090713!important}
+body:before,body:after{display:none!important;animation:none!important}
+.ambient-bg{
+ position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 50% 50%,#201334 0%,#100c1d 48%,#080711 100%);
+}
+.screen,.panel{position:relative;z-index:1}
+.ambient-bg i{position:absolute;display:block;pointer-events:none}
+.orb{border-radius:50%;mix-blend-mode:screen}
+.orb-one{
+ width:min(52vw,570px);aspect-ratio:1;left:-17%;top:8%;
+ border:2px solid #d17affaa;
+ background:radial-gradient(circle at 35% 35%,#dc8aff48 0%,#9d4eff25 28%,transparent 68%);
+ box-shadow:0 0 18px #d46aff88,inset 0 0 32px #b55aff55,0 0 90px #9c4dff55;
+ animation:orbOne 17s ease-in-out infinite alternate;
+}
+.orb-two{
+ width:min(42vw,450px);aspect-ratio:1;right:-12%;bottom:-14%;
+ border:2px solid #64baffaa;
+ background:radial-gradient(circle at 42% 40%,#72baff45 0%,#4c72ff24 34%,transparent 70%);
+ box-shadow:0 0 22px #65baff99,inset 0 0 35px #588dff55,0 0 100px #438bff55;
+ animation:orbTwo 20s ease-in-out infinite alternate;
+}
+.orb-three{
+ width:min(22vw,230px);aspect-ratio:1;left:48%;top:12%;
+ border:1px solid #ff9cebbb;
+ background:radial-gradient(circle,#ff8cdd38 0%,#a45cff20 44%,transparent 72%);
+ box-shadow:0 0 20px #ff8cdd77,0 0 65px #bc62ff55;
+ animation:orbThree 12s ease-in-out infinite alternate;
+}
+.light-beam{
+ width:70vw;height:3px;border-radius:99px;
+ background:linear-gradient(90deg,transparent,#9c5cff22,#d9a1ff,#ffffff,#79caff,#579bff22,transparent);
+ box-shadow:0 0 9px 2px #bd7affaa,0 0 28px 5px #8b62ff77;
+ opacity:0;transform-origin:center;
+}
+.beam-one{left:-75vw;top:29%;animation:beamOne 8s linear infinite}
+.beam-two{right:-75vw;top:72%;height:2px;filter:none;animation:beamTwo 11s linear 2s infinite}
+.spark-line{
+ left:-40vw;top:51%;width:38vw;height:1px;
+ background:linear-gradient(90deg,transparent,#fff,#9d7aff,transparent);
+ box-shadow:0 0 12px 2px #a77bff;
+ animation:sparkLine 9s linear 1s infinite;opacity:0;
+}
+@keyframes orbOne{0%{transform:translate3d(0,0,0) scale(.88) rotate(0)}100%{transform:translate3d(27vw,13vh,0) scale(1.12) rotate(38deg)}}
+@keyframes orbTwo{0%{transform:translate3d(0,0,0) scale(1.06)}100%{transform:translate3d(-28vw,-18vh,0) scale(.86)}}
+@keyframes orbThree{0%{transform:translate3d(-5vw,0,0) scale(.8)}100%{transform:translate3d(12vw,24vh,0) scale(1.22)}}
+@keyframes beamOne{0%{transform:translateX(0) rotate(-17deg);opacity:0}12%{opacity:.95}88%{opacity:.85}100%{transform:translateX(230vw) rotate(-17deg);opacity:0}}
+@keyframes beamTwo{0%{transform:translateX(0) rotate(14deg);opacity:0}12%{opacity:.8}85%{opacity:.75}100%{transform:translateX(-230vw) rotate(14deg);opacity:0}}
+@keyframes sparkLine{0%{transform:translateX(0) rotate(-9deg);opacity:0}15%{opacity:.9}80%{opacity:.8}100%{transform:translateX(220vw) rotate(-9deg);opacity:0}}
+@media(max-width:650px){
+ .orb-one{width:76vw;left:-34%;top:15%;animation-duration:23s}
+ .orb-two{width:68vw;right:-30%;bottom:2%;animation-duration:25s}
+ .orb-three{width:34vw;left:40%;top:8%;animation-duration:16s}
+ .light-beam{width:100vw}
+ .beam-one{animation-duration:10s}
+ .beam-two{animation-duration:13s}
+ .spark-line{width:55vw}
+}
+@media(prefers-reduced-motion:reduce){.ambient-bg i{animation:none!important}}
+
+</style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="spark-line"></i></div>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
 <section class="panel" id="videoPanel"><div class="panel-top"><h2>Videolar</h2><button class="back" data-back>← Ana menü</button></div><div class="videos"><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7667153893914119431_20261216000920.mp4" type="video/mp4"></video><h3>Video 1</h3></article><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7540643802839600437_20261216000611.mp4" type="video/mp4"></video><h3>Video 2</h3></article></div></section>
