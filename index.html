@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d1b"><title>Furkan-Fark-Et</title>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d1b"><title>Furkan'ın İfşaları sitesine Hoş geldiniz!</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 0,#56317c 0,#21172f 45%,#0c0b12 100%);overflow-x:hidden}
 .screen{min-height:100svh;display:grid;place-items:center;padding:24px;position:relative;isolation:isolate}.screen:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#100d1bdc,#171021a8 55%,#0b0912e8);z-index:-1}
@@ -315,6 +315,8 @@ body:before,body:after{display:none!important;animation:none!important}
 .video-fav{margin:10px 4px 3px;padding:9px 13px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff12;color:#fff;font-weight:700;cursor:pointer}
 .video-fav[aria-pressed="true"]{background:#a64be755;border-color:#e4a3ff;box-shadow:0 0 18px #b45cff55}
 .gallery img{transition:transform .28s ease,filter .28s ease,box-shadow .28s ease}
+#lightbox img.photo-changing{animation:photoSwap .24s ease both}
+@keyframes photoSwap{from{opacity:.35;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 .gallery button:hover img{filter:brightness(1.12);box-shadow:0 0 20px #b45cff66}
 #lightbox{grid-template-columns:56px minmax(0,1fr) 56px;grid-template-rows:minmax(0,1fr) auto;gap:12px;backdrop-filter:blur(12px);opacity:0;transition:opacity .2s ease}
 #lightbox.open{opacity:1}
@@ -330,7 +332,7 @@ body:before,body:after{display:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){.screen,.panel,.welcome h1{animation:none!important}}
 
 </style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="light-beam beam-three"></i><i class="light-beam beam-four"></i><i class="spark-line"></i></div>
-<section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan-Fark-Et</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
+<section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
 <section class="panel" id="videoPanel"><div class="panel-top"><h2>Videolar</h2><button class="back" data-back>← Ana menü</button></div><div class="videos"><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7667153893914119431_20261216000920.mp4" type="video/mp4"></video><h3>Video 1</h3></article><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7540643802839600437_20261216000611.mp4" type="video/mp4"></video><h3>Video 2</h3></article></div></section>
 <section class="panel" id="photoPanel"><div class="panel-top"><h2>Fotoğraflar</h2><button class="back" data-back>← Ana menü</button></div><div class="gallery" id="gallery"></div></section>
@@ -347,7 +349,7 @@ document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{videoPanel.cl
 const photos=["IMG_20261116_153850.jpg","IMG_20261116_210232.jpg","IMG_20261116_210254.jpg","IMG_20261116_210308.jpg","IMG_20261116_210328.jpg","IMG_20261116_210408.jpg","IMG_20261116_210426.jpg","IMG_20261116_210443.jpg","IMG_20261215_232956_715.jpg","IMG_20261215_232958_905.jpg","IMG_20261216_002844_377.jpg"];
 const gallery=document.getElementById("gallery"),lightbox=document.getElementById("lightbox"),large=lightbox.querySelector("img");
 let currentPhoto=0,zoom=1;
-function renderPhoto(index){currentPhoto=(index+photos.length)%photos.length;large.src="resimler/"+photos[currentPhoto];large.alt="Fotoğraf "+(currentPhoto+1);zoom=1;large.style.transform="scale(1)";document.getElementById("photoCount").textContent=(currentPhoto+1)+" / "+photos.length}
+function renderPhoto(index){currentPhoto=(index+photos.length)%photos.length;large.classList.remove("photo-changing");void large.offsetWidth;large.src="resimler/"+photos[currentPhoto];large.alt="Fotoğraf "+(currentPhoto+1);zoom=1;large.style.transform="scale(1)";large.classList.add("photo-changing");document.getElementById("photoCount").textContent=(currentPhoto+1)+" / "+photos.length}
 function closeLightbox(){lightbox.classList.remove("open");large.style.transform="scale(1)"}
 photos.forEach((name,i)=>{const b=document.createElement("button"),img=document.createElement("img");img.src="resimler/"+name;img.alt="Fotoğraf "+(i+1);img.loading="lazy";b.append(img);b.onclick=()=>{renderPhoto(i);lightbox.classList.add("open")};gallery.append(b)});
 lightbox.querySelector(".lightbox-close").onclick=closeLightbox;
