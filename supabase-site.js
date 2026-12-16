@@ -3,7 +3,7 @@
 const SUPABASE_URL = "https://oltmeoiygsrteeqzwhie.supabase.co";
 const SUPABASE_KEY = "sb_publishable_X3o2bh6SAQ3F2SsW_9rcIg_kSvp_FoB";
 const css = `
-#hl-admin-open{position:fixed;right:14px;bottom:14px;z-index:20;border:1px solid #9b5de5;background:#171126;color:#fff;border-radius:30px;padding:11px 16px;font-weight:800}
+#hl-admin-open{position:absolute;top:14px;right:14px;z-index:5;border:1px solid #9b5de5;background:#171126eF;color:#fff;border-radius:30px;padding:10px 14px;font-weight:800;box-shadow:0 5px 18px #0006}
 #hl-admin-layer{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:14px;background:#05030deF;overflow:auto}
 #hl-admin-layer.open{display:grid}
 #hl-admin-box{width:min(720px,100%);max-height:94vh;overflow:auto;background:#171126;color:#fff;border:1px solid #9b5de5;border-radius:20px;padding:18px;box-shadow:0 20px 80px #000b}
@@ -41,7 +41,7 @@ const load=()=>{
  return supabaseLoadPromise;
 };
 const notice=document.createElement("div");notice.id="hl-site-notice";document.body.prepend(notice);
-const open=document.createElement("button");open.id="hl-admin-open";open.type="button";open.textContent="⚙ Yönetici";document.body.append(open);
+const open=document.createElement("button");open.id="hl-admin-open";open.type="button";open.textContent="⚙ Yönetici";const adminMenu=document.querySelector("#main .menu-card");if(adminMenu){adminMenu.append(open)}
 const layer=document.createElement("div");layer.id="hl-admin-layer";
 layer.innerHTML=`<section id="hl-admin-box"><div class="hl-row" style="justify-content:space-between"><h2>HikyeLand Yönetim Paneli</h2><button id="hl-close">Kapat ✕</button></div>
 <div id="hl-auth"><p>Yönetici hesabınla giriş yap.</p><label>E-posta</label><input id="hl-email" type="email" autocomplete="username"><label>Şifre</label><input id="hl-password" type="password" autocomplete="current-password"><button id="hl-login">Giriş yap</button></div>
