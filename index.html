@@ -401,6 +401,16 @@ p,.kicker{color:var(--muted)}
 .welcome{animation:cardArrive .9s cubic-bezier(.2,.75,.25,1) both}.welcome .copy>*{animation:textRise .65s ease both}.welcome .copy>*:nth-child(2){animation-delay:.12s}.welcome .copy>*:nth-child(3){animation-delay:.24s}
 .hl-last-updated{display:inline-flex;align-items:center;gap:7px;margin:2px 0 16px;padding:6px 10px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff0b;color:#ffffffa8;font-size:.78rem;letter-spacing:.02em}
 @media(prefers-reduced-motion:reduce){.welcome,.welcome .copy>*{animation:none!important}}
+/* Ana menü girişinde düşük donanımlı telefonlar için hafif animasyon */
+@keyframes hlSimpleFade{from{opacity:0}to{opacity:1}}
+@media(max-width:800px){
+ #main{animation:hlSimpleFade .22s ease-out both!important}
+ .welcome,.menu-card{animation:hlSimpleFade .22s ease-out both!important}
+ .welcome .copy>*,.menu-card>.kicker,.menu-card>h1,.menu-card>p,.menu-card .choices{animation:none!important}
+ .photo-tilt,.menu-card .photo-tilt{animation:none!important;will-change:auto!important}
+ .start,.start:after{animation:none!important}
+ .ambient-bg i,.ambient-bg:before,.ambient-bg:after{animation:none!important;filter:none!important}
+}
 </style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="light-beam beam-three"></i><i class="light-beam beam-four"></i><i class="spark-line"></i></div>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><p id="hl-last-updated" class="hl-last-updated" aria-live="polite"></p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><button class="favorite-entry" id="openFavorites" type="button">★ Favorilerim</button><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
