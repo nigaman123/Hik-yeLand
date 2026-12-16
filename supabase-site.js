@@ -37,23 +37,25 @@ layer.innerHTML=`<section id="hl-admin-box"><div class="hl-row" style="justify-c
 document.body.append(layer);
 const pageView=document.createElement("div");pageView.id="hl-page-view";pageView.innerHTML='<button id="hl-page-close">← Siteye dön</button><div id="hl-page-content-view"></div>';document.body.append(pageView);
 const $=id=>document.getElementById(id);let client=null,settings={};
-const say=m=>$("hl-status").textContent=m;
+const say=m=>{const el=$("hl-status");el.textContent=String(m||"");el.style.display="block";el.style.position="sticky";el.style.top="0";el.style.zIndex="5";el.style.padding="10px";el.style.margin="8px 0";el.style.borderRadius="9px";el.style.background="#090713";el.style.border="1px solid #9b5de5";el.scrollIntoView({block:"nearest",behavior:"smooth"})};
 const log=async(action,details={})=>{if(!client)return;await client.from("admin_audit_log").insert({action,details})};
 const applySettings=s=>{
  settings=s||{};
- if(settings.title){document.title=settings.title;document.querySelectorAll("#intro h1,#main h1").forEach(h=>h.textContent=settings.title)}
  const c=settings.colors||{};
- if(c.background)document.documentElement.style.setProperty("--hl-background",c.background);
- if(c.surface)document.documentElement.style.setProperty("--hl-surface",c.surface);
- if(c.primary)document.documentElement.style.setProperty("--hl-primary",c.primary);
- if(c.accent)document.documentElement.style.setProperty("--hl-accent",c.accent);
- if(c.background)document.body.style.backgroundColor=c.background;
- if(c.text)document.body.style.color=c.text;
- if(settings.logo){document.querySelectorAll(".photo-tilt").forEach(img=>img.src=settings.logo)}
+ const defaults={background:"#090713",surface:"#171126",primary:"#9b5de5",accent:"#64b5ff",text:"#ffffff"};
+ for(const [k,v] of Object.entries({...defaults,...c}))document.documentElement.style.setProperty("--hl-"+k,v);
+ if(settings.title){document.title=settings.title;document.querySelectorAll("#intro h1,#main h1").forEach(h=>h.textContent=settings.title)}
+ const theme=document.getElementById("hl-live-theme")||document.createElement("style");
+ theme.id="hl-live-theme";
+ theme.textContent="body{background:var(--hl-background)!important;color:var(--hl-text)!important}.welcome,.menu-card,.panel,.video-card{background-color:var(--hl-surface)!important}.start,.choice{background:var(--hl-primary)!important}.back,.choice.alt{border-color:var(--hl-accent)!important}";
+ if(!theme.isConnected)document.head.append(theme);
+ if(settings.logo){const img=document.querySelector("#intro .photo-tilt");if(img)img.src=settings.logo}
  const m=settings.maintenance||{};
  notice.textContent=m.message||"Bakım çalışması yapıyoruz. Lütfen daha sonra tekrar ziyaret edin.";
  notice.classList.toggle("show",!!m.enabled);
- if(m.enabled){const main=document.getElementById("main");if(main)main.style.display="none";const intro=document.getElementById("intro");if(intro)intro.style.display="none"}
+ const main=document.getElementById("main"),intro=document.getElementById("intro");
+ if(main)main.style.display=m.enabled?"none":"";
+ if(intro)intro.style.display=m.enabled?"none":"";
 };
 const getSettings=async()=>{const {data,error}=await client.from("site_settings").select("settings").eq("id",true).maybeSingle();if(error)throw error;applySettings(data?.settings||{});return data?.settings||{}};
 const saveSettings=async(next,action)=>{const {error}=await client.from("site_settings").update({settings:next,updated_at:new Date().toISOString()}).eq("id",true);if(error)throw error;settings=next;applySettings(next);await log(action,{settings:next});say("Kaydedildi. Değişiklikler tüm ziyaretçilere uygulanır.")};
@@ -76,5 +78,24 @@ $("hl-save-maint").onclick=async()=>{try{const next={...settings,maintenance:{en
 $("hl-add-ann").onclick=async()=>{try{const title=$("hl-ann-title").value.trim(),body=$("hl-ann-body").value.trim();if(!title)throw Error("Duyuru başlığı yaz.");const {error}=await client.from("announcements").insert({title,body,published:$("hl-ann-pub").checked});if(error)throw error;await log("Duyuru oluşturuldu",{title});$("hl-ann-title").value="";$("hl-ann-body").value="";await loadAdminLists();await renderAnnouncements();say("Duyuru eklendi.")}catch(e){say(e.message)}};
 $("hl-add-page").onclick=async()=>{try{const title=$("hl-page-title").value.trim(),slug=$("hl-page-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-"),content=$("hl-page-content").value;if(!title||!slug)throw Error("Sayfa başlığı ve adresi gerekli.");const {error}=await client.from("site_pages").insert({title,slug,content,published:$("hl-page-pub").checked});if(error)throw error;await log("Özel sayfa oluşturuldu",{slug});$("hl-page-title").value="";$("hl-page-slug").value="";$("hl-page-content").value="";await loadAdminLists();await renderPages();say("Sayfa oluşturuldu.")}catch(e){say(e.message)}};
 $("hl-logout").onclick=async()=>{if(client)await client.auth.signOut();$("hl-tools").hidden=true;$("hl-auth").hidden=false;$("hl-password").value="";say("Oturum kapatıldı.")};
+
+// All admin actions get a visible, consistent execution state and error report.
+const ensureClient=async()=>{if(!client){await load();client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}return client};
+for(const id of ["hl-login","hl-save-settings","hl-save-maint","hl-add-ann","hl-add-page","hl-logout"]){
+ const button=$(id), original=button.onclick;
+ if(!button||typeof original!=="function")continue;
+ button.onclick=async function(event){
+   this.disabled=true;
+   try{
+     await ensureClient();
+     say(id==="hl-login"?"Giriş kontrol ediliyor…":"İşlem yapılıyor…");
+     await original.call(this,event);
+   }catch(error){
+     const message=error?.message||String(error)||"Bilinmeyen hata";
+     say("İşlem başarısız: "+message);
+     console.error("HikyeLand admin action:",id,error);
+   }finally{this.disabled=false}
+ };
+}
 start();
 })();
