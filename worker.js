@@ -1,6 +1,6 @@
 const cors = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS",
+  "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type,Authorization"
 };
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -39,7 +39,7 @@ export default {
     if (!env.MEDIA_BUCKET) return json({error:"R2 MEDIA_BUCKET binding is missing"},503);
     if (path === "/api/login" && request.method === "POST") {
       const body = await request.json().catch(()=>({}));
-      if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({error:"Worker secrets are not configured"},503);
+      if (!env.SESSION_SECRET) return json({error:"SESSION_SECRET is not configured"},503);
       if (typeof body.password !== "string" || body.password.length > 256 || body.password !== "yavuzbubapiro") {
         return json({error:"Kod hatalı"},401);
       }
@@ -54,11 +54,11 @@ export default {
     if (path === "/api/media" && request.method === "POST") {
       const form = await request.formData(), file = form.get("file");
       if (!(file instanceof File) || !file.size || file.size > 250*1024*1024) return json({error:"Dosya boş veya 250 MB sınırını aşıyor"},400);
-      if (!/^image\/(jpeg|png|webp|gif)$|^video\/mp4$|^video\/webm$/.test(file.type)) return json({error:"Yalnızca JPG, PNG, WEBP, GIF, MP4 ve WEBM yüklenebilir"},415);
+      if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) return json({error:"Yalnızca JPG, PNG, WEBP ve GIF fotoğrafları yüklenebilir"},415);
       const id = crypto.randomUUID(), key = "media/"+id+"-"+safeName(file.name);
       await env.MEDIA_BUCKET.put(key,file.stream(),{httpMetadata:{contentType:file.type}});
       const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
-      const item = {id,key,title:String(form.get("title")||file.name).slice(0,120),type:file.type.startsWith("video/")?"video":"photo",createdAt:new Date().toISOString()};
+      const item = {id,key,title:String(form.get("title")||file.name).slice(0,120),type:"photo",createdAt:new Date().toISOString()};
       items.push(item); await writeJson(env.MEDIA_BUCKET,"data/media.json",items);
       return json({item},201);
     }
@@ -66,6 +66,7 @@ export default {
       const id = decodeURIComponent(path.slice("/api/media/".length));
       const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
       const index = items.findIndex(x=>x.id===id); if (index < 0) return json({error:"İçerik bulunamadı"},404);
+      if (items[index].type === "video") return json({error:"Videolar yönetim panelinden düzenlenemez"},403);
       const body = await request.json().catch(()=>({}));
       if (typeof body.title === "string") items[index].title = body.title.slice(0,120);
       if (typeof body.cover === "string") items[index].cover = body.cover.slice(0,500);
@@ -77,6 +78,7 @@ export default {
       const id = decodeURIComponent(path.slice("/api/media/".length));
       const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
       const item = items.find(x=>x.id===id); if (!item) return json({error:"İçerik bulunamadı"},404);
+      if (item.type === "video") return json({error:"Videolar yönetim panelinden silinemez"},403);
       await env.MEDIA_BUCKET.delete(item.key);
       await writeJson(env.MEDIA_BUCKET,"data/media.json",items.filter(x=>x.id!==id));
       return json({ok:true});
