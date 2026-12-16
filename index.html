@@ -65,6 +65,45 @@ body:after{content:"";position:fixed;z-index:-1;pointer-events:none;left:-42vw;t
  .menu-card .choice{min-height:68px}
 }
 
+
+/* Performans ve arka plan son düzenlemesi */
+body{isolation:isolate}
+.screen:after{display:none!important;animation:none!important;filter:none!important}
+.welcome{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 16px 42px #0008}
+.menu-card{box-shadow:0 16px 42px #0008}
+.start{animation:none;box-shadow:0 8px 22px #7c39c944}
+.start:after{animation:none}
+body:before{
+ content:"";position:fixed;inset:-8%;z-index:-2;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 16% 34%,#b45cff42 0,transparent 34%),
+ radial-gradient(ellipse at 83% 64%,#428bff35 0,transparent 34%),
+ radial-gradient(ellipse at 52% 5%,#ec8cff25 0,transparent 30%);
+}
+body:after{
+ content:"";position:fixed;z-index:-1;pointer-events:none;
+ left:-34vw;top:16vh;width:clamp(300px,43vw,560px);height:clamp(300px,43vw,560px);
+ border-radius:42% 58% 62% 38% / 45% 40% 60% 55%;
+ border:2px solid #dfb2ff75;
+ background:
+ radial-gradient(ellipse at 30% 28%,#f0a5ff48 0,transparent 34%),
+ radial-gradient(ellipse at 70% 72%,#629bff32 0,transparent 45%),
+ linear-gradient(135deg,#b65cff12,#5b8dff10);
+ box-shadow:0 0 26px #c16aff35,inset 0 0 34px #ad72ff22;
+ opacity:.95;transform:translate3d(0,0,0) rotate(-12deg);
+ animation:orbitalDrift 34s ease-in-out infinite alternate;
+}
+@keyframes orbitalDrift{
+ 0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.94)}
+ 50%{transform:translate3d(62vw,5vh,0) rotate(26deg) scale(1.04)}
+ 100%{transform:translate3d(118vw,-2vh,0) rotate(64deg) scale(.97)}
+}
+@media(max-width:650px){
+ body:after{width:76vw;height:76vw;left:-82vw;top:22vh;opacity:.78;animation-duration:40s}
+ .photo-tilt{animation-duration:6.5s}
+}
+@media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
+
 </style></head><body>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
