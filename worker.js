@@ -49,6 +49,18 @@ export default {
     if (path === "/api/media" && request.method === "GET") {
       return json({items:await readJson(env.MEDIA_BUCKET,"data/media.json",[])});
     }
+    if (path === "/api/settings" && request.method === "GET") {
+      return json(await readJson(env.MEDIA_BUCKET,"data/settings.json",{}));
+    }
+    if (path.startsWith("/media/") && request.method === "GET") {
+      const obj = await env.MEDIA_BUCKET.get(path.slice(1));
+      if (!obj) return new Response("Not found",{status:404,headers:cors});
+      const headers = new Headers(cors);
+      obj.writeHttpMetadata(headers);
+      headers.set("etag",obj.httpEtag);
+      headers.set("Cache-Control","public, max-age=86400");
+      return new Response(obj.body,{headers});
+    }
     const auth = request.headers.get("Authorization") || "";
     if (!auth.startsWith("Bearer ") || !(await tokenValid(auth.slice(7),env.SESSION_SECRET))) return json({error:"Yönetici girişi gerekli"},401);
     if (path === "/api/media" && request.method === "POST") {
@@ -81,17 +93,10 @@ export default {
       await writeJson(env.MEDIA_BUCKET,"data/media.json",items.filter(x=>x.id!==id));
       return json({ok:true});
     }
-    if (path === "/api/settings" && request.method === "GET") return json(await readJson(env.MEDIA_BUCKET,"data/settings.json",{}));
     if (path === "/api/settings" && request.method === "POST") {
       const body = await request.json().catch(()=>({}));
       const settings = {title:String(body.title||"").slice(0,80),logo:String(body.logo||"").slice(0,500)};
       await writeJson(env.MEDIA_BUCKET,"data/settings.json",settings); return json({ok:true,settings});
-    }
-    if (path.startsWith("/media/") && request.method === "GET") {
-      const obj = await env.MEDIA_BUCKET.get(path.slice(1));
-      if (!obj) return new Response("Not found",{status:404,headers:cors});
-      const headers = new Headers(cors); obj.writeHttpMetadata(headers); headers.set("etag",obj.httpEtag); headers.set("Cache-Control","public, max-age=86400");
-      return new Response(obj.body,{headers});
     }
     return json({error:"Not found"},404);
   }
