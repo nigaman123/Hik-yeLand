@@ -366,6 +366,38 @@ p,.kicker{color:var(--muted)}
 .gallery img{transition:transform .16s ease}
 @media(prefers-reduced-motion:reduce){.orb-one{animation:none!important}}
 
+
+/* Animasyonları eski canlı görünümüne döndür; performansı animasyonları kısmadan iyileştir */
+.ambient-bg{contain:layout paint;isolation:isolate}
+.ambient-bg i{will-change:transform,opacity;backface-visibility:hidden}
+.orb-one{animation:orbOne 17s ease-in-out infinite alternate!important;box-shadow:0 0 18px #d46aff88,inset 0 0 32px #b55aff55,0 0 70px #9c4dff44!important}
+.orb-two{animation:orbTwo 20s ease-in-out infinite alternate!important;box-shadow:0 0 20px #65baff99,inset 0 0 30px #588dff44,0 0 75px #438bff44!important}
+.orb-three{animation:starFloat 9s ease-in-out infinite alternate,crystalTurn 32s linear infinite!important}
+.light-beam,.spark-line{display:block!important;will-change:transform,opacity}
+.beam-one{animation:beamOne 7s linear infinite!important}
+.beam-two{animation:beamTwo 11s linear 2s infinite!important}
+.beam-three{animation:beamThree 9s linear 1.5s infinite!important}
+.beam-four{animation:beamFour 12s linear 3s infinite!important}
+.spark-line{animation:sparkLine 9s linear 1s infinite!important}
+.ambient-bg:before{display:block!important;animation:starField 13s ease-in-out infinite alternate!important;will-change:transform,opacity}
+.ambient-bg:after{display:block!important;animation:lightWave 9s ease-in-out infinite!important;will-change:transform,opacity}
+.video-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.video-card:hover{transform:translate3d(0,-4px,0)!important;border-color:#c88aff88!important;box-shadow:0 12px 30px #8e4cff30!important}
+.gallery img{transition:transform .28s ease,filter .28s ease,box-shadow .28s ease!important}
+.start{animation:buttonGlow 3.2s ease-in-out infinite!important}
+.start:after{animation:buttonShine 4.5s ease-in-out infinite!important}
+.menu-card .photo-tilt{opacity:1!important}
+@media(max-width:650px){
+ .orb-one{animation:orbOne 23s ease-in-out infinite alternate!important}
+ .orb-two{animation:orbTwo 25s ease-in-out infinite alternate!important}
+ .orb-three{animation:starFloat 12s ease-in-out infinite alternate,crystalTurn 36s linear infinite!important}
+ .beam-one{animation-duration:10s!important}.beam-two{animation-duration:13s!important}
+ .beam-three{animation-duration:11s!important}.beam-four{animation-duration:14s!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ambient-bg i,.ambient-bg:before,.ambient-bg:after,.start,.start:after{animation:none!important}
+}
+
 </style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="light-beam beam-three"></i><i class="light-beam beam-four"></i><i class="spark-line"></i></div>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><button class="favorite-entry" id="openFavorites" type="button">★ Favorilerim</button><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
@@ -409,4 +441,18 @@ function renderFavorites(){
 function syncFavoriteButtons(){document.querySelectorAll(".video-card").forEach((card,index)=>{const button=card.querySelector(".video-fav");if(!button)return;const active=favoriteIds.includes(index);button.setAttribute("aria-pressed",String(active));button.textContent=active?"★ Favorilerde":"☆ Favorilere ekle"})}
 document.querySelectorAll("#videoPanel .video-card").forEach((card,index)=>{const button=document.createElement("button");button.className="video-fav";button.type="button";button.addEventListener("click",()=>{favoriteIds=favoriteIds.includes(index)?favoriteIds.filter(id=>id!==index):[...favoriteIds,index];saveFavorites();syncFavoriteButtons()});card.append(button)});
 syncFavoriteButtons();
+
+/* Akıcı çalışma: görünmeyen sekmede efektleri beklet, gereksiz video çözümlemesini durdur */
+document.addEventListener("visibilitychange",()=>{
+ document.documentElement.classList.toggle("page-hidden",document.hidden);
+ if(document.hidden){document.querySelectorAll("video").forEach(v=>{if(!v.paused)v.pause()})}
+});
+const animationStyle=document.createElement("style");
+animationStyle.textContent=".page-hidden .ambient-bg i,.page-hidden .ambient-bg:before,.page-hidden .ambient-bg:after{animation-play-state:paused!important}";
+document.head.append(animationStyle);
+/* Bölüm değiştirirken arkada video oynatıp kaynak tüketmesin */
+const originalShowPanel=showPanel;
+showPanel=function(panel){document.querySelectorAll("video").forEach(v=>v.pause());originalShowPanel(panel)};
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>document.querySelectorAll("video").forEach(v=>v.pause())));
+
 </script></body></html>
