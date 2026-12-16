@@ -3,48 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11111a">
-<title>Video ve Fotoğraf Galerisi</title>
+<meta name="theme-color" content="#10101a">
+<title>Furkan'ın Galerisi</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;color:#f7f4ff;background:radial-gradient(ellipse at 50% 0%,#433064 0,#1c1928 48%,#0c0c12 100%)}
-main{width:min(100%,900px)}
-.panel{padding:clamp(22px,5vw,46px);border:1px solid #ffffff24;border-radius:26px;background:#ffffff0b;box-shadow:0 24px 80px #0008;backdrop-filter:blur(14px)}
-.eyebrow{color:#c9a6ff;font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.08;margin:14px 0}
-.sub,.hint{color:#c7c2d1;line-height:1.6}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
-button{border:1px solid #ffffff20;border-radius:16px;padding:18px 16px;min-height:60px;color:white;font:700 1rem system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;background:linear-gradient(135deg,#9858dc,#6136a8);transition:transform .15s,filter .15s}
-button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-button.secondary{background:linear-gradient(135deg,#393542,#24212d)}
-button:focus-visible{outline:3px solid #d7baff;outline-offset:3px}
+body{margin:0;min-height:100vh;padding:24px;color:#f7f4ff;background:radial-gradient(ellipse at 50% -10%,#58358a 0,#21192e 42%,#0c0c12 100%)}
+main{width:min(100%,980px);margin:6vh auto}
+.panel{padding:clamp(22px,5vw,48px);border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 28px 90px #0008;backdrop-filter:blur(16px)}
+.eyebrow{color:#d1a9ff;font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.03;letter-spacing:-.04em;margin:16px 0}
+.sub{color:#cbc4d8;line-height:1.7;max-width:600px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+button{border:1px solid #ffffff20;border-radius:18px;padding:20px 16px;min-height:72px;color:white;font:750 1rem system-ui,sans-serif;cursor:pointer;background:linear-gradient(135deg,#a45ce5,#6734b3);box-shadow:0 10px 30px #7c3db633;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.12);transform:translateY(-3px)}
+button.secondary{background:linear-gradient(135deg,#484052,#292432);box-shadow:none}
+button:focus-visible{outline:3px solid #dfc2ff;outline-offset:3px}
 .view[hidden]{display:none}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
-.top h2{margin:0;font-size:1.5rem}
-.back{min-height:44px;padding:12px 16px;background:#ffffff18}
-.placeholder{min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed #ffffff35;border-radius:18px;background:#0002;color:#d0c9dc}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
-.hint{font-size:.88rem;margin:16px 0 0}
-@media(max-width:560px){body{padding:14px}.choices{grid-template-columns:1fr}.top{align-items:stretch;flex-direction:column}.back{width:100%}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.top h2{margin:0;font-size:clamp(1.5rem,5vw,2rem)}
+.back{min-height:44px;padding:12px 16px;background:#ffffff18;box-shadow:none}
+.video-card{padding:12px;border:1px solid #ffffff20;border-radius:20px;background:#0004}
+video{display:block;width:100%;max-height:70vh;border-radius:13px;background:#050505}
+.video-title{margin:14px 4px 4px;font-weight:700}
+.video-note{margin:6px 4px 4px;color:#bdb5ca;font-size:.9rem}
+.placeholder{min-height:190px;display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed #ffffff35;border-radius:18px;background:#0002;color:#d0c9dc}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:15px}
+@media(max-width:580px){body{padding:14px}main{margin:3vh auto}.choices{grid-template-columns:1fr}.top{align-items:stretch;flex-direction:column}.back{width:100%}}
 </style>
 </head>
 <body>
 <main>
 <section class="panel" id="home">
-<div class="eyebrow">Kişisel medya alanı</div>
-<h1>Video ve Fotoğraf Galerisi</h1>
-<p class="sub">Görüntülemek istediğin bölümü seç.</p>
+<div class="eyebrow">Fotoğraf • Video</div>
+<h1>Furkan'ın<br>Galerisi</h1>
+<p class="sub">Galeride görüntülemek istediğin bölümü seç.</p>
 <div class="choices">
-<button id="openVideos" type="button">Videolar</button>
-<button class="secondary" id="openPhotos" type="button">Fotoğraflar</button>
+<button id="openVideos" type="button">▶　Videolar</button>
+<button class="secondary" id="openPhotos" type="button">▧　Fotoğraflar</button>
 </div>
-<p class="hint">Yalnızca paylaşılmasına açıkça izin verilmiş içerikleri ekleyin.</p>
 </section>
 <section class="panel view" id="videoView" aria-label="Videolar" hidden>
 <div class="top"><h2>Videolar</h2><button class="back" type="button" data-back>← Ana sayfaya dön</button></div>
-<div class="placeholder">Henüz yayınlanmaya uygun bir video eklenmedi.</div>
+<div class="video-card">
+<video controls playsinline preload="metadata">
+<source src="lv_7667153893914119431_20261216000920.mp4" type="video/mp4">
+Tarayıcın video oynatmayı desteklemiyor.
+</video>
+<div class="video-title">Video 1</div>
+<div class="video-note">Orijinal video dosyası · Ses açık</div>
+</div>
 </section>
 <section class="panel view" id="photoView" aria-label="Fotoğraflar" hidden>
 <div class="top"><h2>Fotoğraflar</h2><button class="back" type="button" data-back>← Ana sayfaya dön</button></div>
@@ -57,21 +66,10 @@ button:focus-visible{outline:3px solid #d7baff;outline-offset:3px}
 const home=document.getElementById("home");
 const videoView=document.getElementById("videoView");
 const photoView=document.getElementById("photoView");
-function show(view){
-  home.hidden=true;
-  videoView.hidden=true;
-  photoView.hidden=true;
-  view.hidden=false;
-}
+function show(view){home.hidden=true;videoView.hidden=true;photoView.hidden=true;view.hidden=false;}
 document.getElementById("openVideos").addEventListener("click",()=>show(videoView));
 document.getElementById("openPhotos").addEventListener("click",()=>show(photoView));
-document.querySelectorAll("[data-back]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    videoView.hidden=true;
-    photoView.hidden=true;
-    home.hidden=false;
-  });
-});
+document.querySelectorAll("[data-back]").forEach(button=>button.addEventListener("click",()=>{videoView.hidden=true;photoView.hidden=true;home.hidden=false;}));
 </script>
 </body>
 </html>
