@@ -168,7 +168,68 @@ body:before,body:after{display:none!important;animation:none!important}
 }
 @media(prefers-reduced-motion:reduce){.ambient-bg i{animation:none!important}}
 
-</style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="spark-line"></i></div>
+
+/* Daha parlak ışıklar ve yuvarlak olmayan üçüncü şekil */
+.ambient-bg{
+ background:
+ radial-gradient(ellipse at 50% 50%,#28183e 0%,#120d22 48%,#080711 100%),
+ #080711;
+}
+.orb-one{
+ border-width:3px;border-color:#e1a0ffdd;
+ background:radial-gradient(circle at 35% 35%,#f0a0ff72 0%,#b35aff48 30%,#7b4cff16 60%,transparent 72%);
+ box-shadow:0 0 24px #d46affcc,0 0 62px #b04cff88,inset 0 0 42px #c77aff88;
+}
+.orb-two{
+ border-width:3px;border-color:#8ad7ffdd;
+ background:radial-gradient(circle at 42% 40%,#91d5ff70 0%,#598cff48 35%,#4c72ff18 62%,transparent 74%);
+ box-shadow:0 0 28px #65baffdd,0 0 72px #438bff99,inset 0 0 45px #72baff88;
+}
+/* Üçüncü şekil artık daire değil: dönen, asimetrik neon kristal */
+.orb-three{
+ width:min(25vw,260px);aspect-ratio:1;
+ border:0;border-radius:0;
+ clip-path:polygon(50% 0%,78% 17%,100% 50%,78% 83%,50% 100%,22% 83%,0% 50%,22% 17%);
+ background:linear-gradient(135deg,#ffd0fae8 0%,#e477ffcc 24%,#925cffaa 54%,#59c5ff99 100%);
+ box-shadow:none;
+ filter:drop-shadow(0 0 9px #ff9ceeee) drop-shadow(0 0 24px #bb68ffdd) drop-shadow(0 0 48px #6a9dff99);
+ animation:orbThree 12s ease-in-out infinite alternate,crystalTurn 24s linear infinite;
+}
+@keyframes crystalTurn{from{rotate:0deg}to{rotate:360deg}}
+.light-beam{
+ height:4px;
+ background:linear-gradient(90deg,transparent,#a76bff66,#f0caff,#fff,#a5e5ff,#5b9cff88,transparent);
+ box-shadow:0 0 12px 3px #c88affdd,0 0 34px 8px #8c5cffbb,0 0 70px 12px #5b8dff66;
+}
+.beam-one{top:24%;animation-duration:7s}
+.beam-two{top:72%;height:3px;box-shadow:0 0 12px 3px #8bcaffdd,0 0 34px 8px #578dffbb,0 0 65px 10px #a15cff66}
+.beam-three{
+ left:-80vw;top:47%;height:2px;width:58vw;
+ background:linear-gradient(90deg,transparent,#ff9de9,#fff,#a67aff,transparent);
+ box-shadow:0 0 12px 3px #f38bffdd,0 0 38px 8px #b05cffaa;
+ animation:beamThree 9s linear 1.5s infinite;
+}
+.beam-four{
+ right:-80vw;top:88%;height:2px;width:48vw;
+ background:linear-gradient(90deg,transparent,#72d8ff,#fff,#c18aff,transparent);
+ box-shadow:0 0 12px 3px #79caffdd,0 0 34px 8px #5c85ffaa;
+ animation:beamFour 12s linear 3s infinite;
+}
+@keyframes beamThree{0%{transform:translateX(0) rotate(11deg);opacity:0}12%{opacity:1}86%{opacity:.9}100%{transform:translateX(230vw) rotate(11deg);opacity:0}}
+@keyframes beamFour{0%{transform:translateX(0) rotate(-13deg);opacity:0}12%{opacity:.95}86%{opacity:.8}100%{transform:translateX(-230vw) rotate(-13deg);opacity:0}}
+.spark-line{
+ height:2px;
+ background:linear-gradient(90deg,transparent,#fff,#f0aaff,#7bcaff,transparent);
+ box-shadow:0 0 16px 4px #c18aff,0 0 36px 7px #8c67ff99;
+}
+@media(max-width:650px){
+ .orb-three{width:38vw;filter:drop-shadow(0 0 8px #ff9ceeee) drop-shadow(0 0 20px #bb68ffdd)}
+ .beam-three{width:90vw}
+ .beam-four{width:75vw}
+ .light-beam{box-shadow:0 0 10px 2px #c88affdd,0 0 25px 6px #8c5cffaa}
+}
+
+</style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="light-beam beam-three"></i><i class="light-beam beam-four"></i><i class="spark-line"></i></div>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
 <section class="panel" id="videoPanel"><div class="panel-top"><h2>Videolar</h2><button class="back" data-back>← Ana menü</button></div><div class="videos"><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7667153893914119431_20261216000920.mp4" type="video/mp4"></video><h3>Video 1</h3></article><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7540643802839600437_20261216000611.mp4" type="video/mp4"></video><h3>Video 2</h3></article></div></section>
