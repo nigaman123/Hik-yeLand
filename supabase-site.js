@@ -22,7 +22,7 @@ const css = `
 .hl-announcement-item h3{font-size:.98rem;margin:0 0 5px;color:#fff}
 .hl-announcement-item p{font-size:.88rem;line-height:1.45;margin:0;color:#ffffffd9;overflow-wrap:anywhere}
 #hl-theme-preset{max-width:100%}
-#hl-site-notice.show{display:grid;place-items:center;position:fixed;inset:0;z-index:15;font-size:clamp(1.1rem,4vw,1.8rem);border:8px solid #9b5de5}
+#hl-site-notice.show{display:grid;place-items:center;position:fixed;inset:0;z-index:4;pointer-events:none;font-size:clamp(1.1rem,4vw,1.8rem);border:8px solid #9b5de5}
 #hl-page-view{position:fixed;inset:0;z-index:80;display:none;overflow:auto;background:#090713;color:#fff;padding:24px}
 #hl-page-view.open{display:block}
 `;
