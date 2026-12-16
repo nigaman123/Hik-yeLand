@@ -455,6 +455,30 @@ p,.kicker{color:var(--muted)}
  .menu-card>.kicker,.menu-card>h1,.menu-card>p,.menu-card .choices{animation:textRise .55s ease-out both!important}
 }
 @media(prefers-reduced-motion:reduce){.ambient-bg .orb-one,.ambient-bg .orb-two,.photo-tilt,.welcome,.menu-card,.welcome .copy>*{animation:none!important}}
+
+/* Giriş ve ana menü fotoğrafları: sürekli, yumuşak süzülme */
+.photo-tilt{
+  animation:hlPhotoFloat 5.2s ease-in-out infinite!important;
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+@keyframes hlPhotoFloat{
+  0%,100%{transform:translateY(calc(-50% - 9px)) rotate(7deg)}
+  50%{transform:translateY(calc(-50% + 9px)) rotate(9deg)}
+}
+@media(max-width:800px){
+  .photo-tilt,.menu-card .photo-tilt{
+    animation:hlPhotoFloatMobile 5.2s ease-in-out infinite!important;
+  }
+  @keyframes hlPhotoFloatMobile{
+    0%,100%{transform:translateY(-8px) rotate(6deg)}
+    50%{transform:translateY(8px) rotate(8deg)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .photo-tilt{animation:none!important;will-change:auto!important}
+}
+
 </style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="light-beam beam-three"></i><i class="light-beam beam-four"></i><i class="spark-line"></i></div>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><p id="hl-last-updated" class="hl-last-updated" aria-live="polite"></p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><button class="favorite-entry" id="openFavorites" type="button">★ Favorilerim</button><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
