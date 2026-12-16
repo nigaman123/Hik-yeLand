@@ -42,6 +42,27 @@
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+/* Yerleşim düzeltmesi: metin ve menü tuşları fotoğraf alanından ayrılır */
+.menu-card{padding-right:clamp(250px,29vw,310px);min-height:520px}
+.menu-card>.kicker,.menu-card>h1,.menu-card>p{max-width:100%}
+.menu-card>h1{font-size:clamp(2.1rem,5.8vw,4rem);overflow-wrap:anywhere}
+.menu-card .choices{max-width:620px;width:100%;grid-template-columns:1fr;gap:12px}
+.menu-card .photo-tilt{right:34px;top:48%;width:clamp(150px,20vw,205px);height:clamp(195px,26vw,260px)}
+/* Hafif, GPU dostu yatay akan arka plan katmanları */
+body:before{content:"";position:fixed;inset:-18%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 18% 42%,#9c4de52b 0,transparent 38%),radial-gradient(ellipse at 82% 55%,#3d7cdb24 0,transparent 36%),radial-gradient(ellipse at 52% 8%,#d36aff18 0,transparent 34%);transform:translate3d(-3%,0,0);animation:backdropGlide 24s ease-in-out infinite alternate;will-change:transform}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background:linear-gradient(115deg,transparent 15%,#ffffff08 48%,transparent 75%);transform:translate3d(-100%,0,0);animation:softSweep 18s linear infinite;will-change:transform}
+@keyframes backdropGlide{0%{transform:translate3d(-3%,0,0) scale(1)}100%{transform:translate3d(3%,0,0) scale(1.04)}}
+@keyframes softSweep{0%{transform:translate3d(-100%,0,0)}100%{transform:translate3d(100%,0,0)}}
+@media(max-width:650px){
+ .menu-card{padding:30px 24px 28px;min-height:0}
+ .menu-card>.kicker,.menu-card>h1,.menu-card>p{max-width:100%}
+ .menu-card>h1{font-size:clamp(2.1rem,10vw,3.4rem)}
+ .menu-card .photo-tilt{position:relative;display:block;top:auto;right:auto;bottom:auto;width:116px;height:150px;margin:24px 8px 4px auto;transform:rotate(7deg);animation:photoDropMobile 4.6s cubic-bezier(.42,0,.58,1) infinite}
+ .menu-card .choices{display:grid;grid-template-columns:1fr;max-width:none;margin-top:20px}
+ .menu-card .choice{min-height:68px}
+}
+
 </style></head><body>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
