@@ -436,6 +436,25 @@ p,.kicker{color:var(--muted)}
 @keyframes hlSoftOrbA{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(18vw,8vh,0) scale(1.04)}}
 @keyframes hlSoftOrbB{from{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(-16vw,-8vh,0) scale(.95)}}
 @media(prefers-reduced-motion:reduce){.ambient-bg .orb-one,.ambient-bg .orb-two{animation:none!important}}
+
+/* Yuvarlak ışıklar sabit konumda, çok hafif nefes alır */
+.ambient-bg .orb-one,.ambient-bg .orb-two{transform-origin:center!important;animation:hlCirclePulse 8s ease-in-out infinite alternate!important}
+.ambient-bg .orb-two{animation-delay:-4s!important}
+@keyframes hlCirclePulse{from{opacity:.40;scale:.985}to{opacity:.58;scale:1.015}}
+/* Giriş ve ana menü fotoğraflarının yumuşak animasyonu */
+.photo-tilt{animation:photoDrop 5.8s ease-in-out infinite!important;will-change:transform}
+.welcome,.menu-card{animation:cardArrive .7s ease-out both!important}
+.welcome .copy>*{animation:textRise .55s ease-out both!important}
+.welcome .copy>*:nth-child(2){animation-delay:.12s!important}
+.welcome .copy>*:nth-child(3){animation-delay:.24s!important}
+@media(max-width:800px){
+ .ambient-bg .orb-one,.ambient-bg .orb-two{animation:hlCirclePulse 10s ease-in-out infinite alternate!important}
+ .photo-tilt,.menu-card .photo-tilt{animation:photoDropMobile 5.8s ease-in-out infinite!important;will-change:transform}
+ .welcome,.menu-card{animation:cardArrive .55s ease-out both!important}
+ .welcome .copy>*{animation:textRise .5s ease-out both!important}
+ .menu-card>.kicker,.menu-card>h1,.menu-card>p,.menu-card .choices{animation:textRise .55s ease-out both!important}
+}
+@media(prefers-reduced-motion:reduce){.ambient-bg .orb-one,.ambient-bg .orb-two,.photo-tilt,.welcome,.menu-card,.welcome .copy>*{animation:none!important}}
 </style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="light-beam beam-three"></i><i class="light-beam beam-four"></i><i class="spark-line"></i></div>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><p id="hl-last-updated" class="hl-last-updated" aria-live="polite"></p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><button class="favorite-entry" id="openFavorites" type="button">★ Favorilerim</button><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
