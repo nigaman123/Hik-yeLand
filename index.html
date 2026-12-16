@@ -9,6 +9,39 @@
 #main{display:none;animation:fadeIn .65s ease both}.menu-card{width:min(980px,100%);padding:clamp(24px,5vw,54px);border:1px solid #ffffff24;border-radius:30px;background:linear-gradient(145deg,#ffffff17,#ffffff07);box-shadow:0 28px 90px #0009;position:relative;overflow:hidden}.menu-card .photo-tilt{width:clamp(105px,18vw,180px);height:clamp(140px,24vw,230px);right:7%;top:35%;opacity:.8}.menu-card h1{font-size:clamp(2.3rem,7vw,4.5rem);line-height:1.03;max-width:680px;letter-spacing:-.045em;margin:15px 0 12px}.menu-card p{color:#d4c9df}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px;position:relative;z-index:2}.choice{min-height:76px;border:1px solid #ffffff26;border-radius:18px;padding:18px;color:white;font:800 1rem inherit;font-size:1rem;cursor:pointer;background:linear-gradient(120deg,#a653e2,#6332b7);box-shadow:0 12px 30px #0004;transition:transform .2s,filter .2s}.choice:hover{transform:translateY(-3px);filter:brightness(1.12)}.choice.alt{background:linear-gradient(120deg,#454052,#272331)}
 .panel{display:none;width:min(980px,100%);margin:28px auto;padding:clamp(20px,4vw,40px);border:1px solid #ffffff20;border-radius:28px;background:#ffffff0d;box-shadow:0 20px 70px #0008}.panel.active{display:block}.panel-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.panel h2{font-size:clamp(1.7rem,5vw,2.5rem);margin:0}.back{border:1px solid #ffffff30;border-radius:999px;padding:12px 18px;background:#ffffff16;color:white;font-weight:700;cursor:pointer}.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}.video-card{padding:12px;border:1px solid #ffffff20;border-radius:20px;background:#0005}.video-card video{width:100%;display:block;border-radius:13px;max-height:65vh;background:#000}.video-card h3{margin:12px 4px 4px;font-size:1rem}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}.gallery button{padding:0;border:0;background:none;cursor:pointer}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:15px;border:1px solid #ffffff25;transition:transform .2s}.gallery button:hover img{transform:scale(1.035)}#lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:10;place-items:center;padding:18px}#lightbox.open{display:grid}#lightbox img{max-width:96vw;max-height:90vh;object-fit:contain;border-radius:12px}
 @media(max-width:650px){.screen{padding:14px}.welcome{min-height:570px;align-items:flex-start;padding:34px 25px}.photo-tilt{right:10%;top:auto;bottom:30px;transform:rotate(7deg);width:125px;height:165px}.welcome h1{font-size:clamp(2.35rem,12vw,4rem)}.menu-card .photo-tilt{top:auto;bottom:140px;right:9%;width:100px;height:135px}.choices{grid-template-columns:1fr}.panel-top{align-items:flex-start;flex-direction:column}.back{width:100%}}
+
+/* Başlangıç ve ana menü için akıcı, hafif animasyonlar */
+.screen:after{content:"";position:absolute;width:42vw;height:42vw;min-width:260px;min-height:260px;max-width:620px;max-height:620px;left:-12vw;bottom:-25vw;border-radius:50%;background:radial-gradient(circle,#b65cff30 0,transparent 68%);filter:blur(12px);z-index:-1;pointer-events:none;animation:ambientDrift 12s ease-in-out infinite alternate}
+.welcome,.menu-card{animation:cardArrive .9s cubic-bezier(.2,.75,.2,1) both}
+.copy .kicker{animation:textRise .75s .12s both}
+.copy h1{animation:textRise .9s .24s both}
+.copy .start{animation:textRise .9s .42s both}
+.menu-card>.kicker{animation:textRise .7s .08s both}
+.menu-card>h1{animation:textRise .85s .18s both}
+.menu-card>p{animation:textRise .85s .3s both}
+.menu-card .choices{animation:textRise .9s .4s both}
+.photo-tilt{transform-origin:50% 50%;will-change:transform;animation:photoDrop 4.6s cubic-bezier(.42,0,.58,1) infinite;transition:filter .35s}
+.photo-tilt:hover{filter:brightness(1.08) saturate(1.08)}
+@keyframes photoDrop{0%,5%{transform:translateY(-50%) rotate(8deg)}72%{transform:translateY(calc(-50% + 30px)) rotate(8deg)}76%{transform:translateY(-50%) rotate(8deg)}100%{transform:translateY(-50%) rotate(8deg)}}
+@keyframes cardArrive{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes textRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ambientDrift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(9vw,-5vh,0) scale(1.12)}}
+.start{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,filter .25s;animation:buttonGlow 3.2s ease-in-out infinite}
+.start:after{content:"";position:absolute;inset:-60% auto -60% -35%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:buttonShine 4.5s ease-in-out infinite}
+.start:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 16px 38px #9a4de888}
+.start:active{transform:translateY(1px) scale(.98)}
+@keyframes buttonGlow{0%,100%{box-shadow:0 12px 30px #7c39c944}50%{box-shadow:0 15px 38px #a54ce977}}
+@keyframes buttonShine{0%,62%{left:-35%}100%{left:125%}}
+@media(max-width:650px){
+ .screen:after{width:75vw;height:75vw;left:-25vw;bottom:-18vw}
+ .photo-tilt{animation:photoDropMobile 4.6s cubic-bezier(.42,0,.58,1) infinite}
+ .menu-card .photo-tilt{animation:photoDropMobile 4.6s cubic-bezier(.42,0,.58,1) infinite}
+ @keyframes photoDropMobile{0%,5%{transform:translateY(0) rotate(7deg)}72%{transform:translateY(24px) rotate(7deg)}76%{transform:translateY(0) rotate(7deg)}100%{transform:translateY(0) rotate(7deg)}}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
 </style></head><body>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
 <section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
