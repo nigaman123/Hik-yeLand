@@ -331,21 +331,57 @@ body:before,body:after{display:none!important;animation:none!important}
 @media(max-width:650px){#lightbox{grid-template-columns:38px minmax(0,1fr) 38px;padding:12px;gap:5px}.lightbox-prev,.lightbox-next{width:36px;height:48px;font-size:28px}.lightbox-close{right:12px;top:12px}.lightbox-tools{gap:8px}#lightbox img{max-width:82vw;max-height:76vh}}
 @media(prefers-reduced-motion:reduce){.screen,.panel,.welcome h1{animation:none!important}}
 
+
+/* Favoriler ekranı, renk paleti ve mobil performans iyileştirmeleri */
+:root{--ink:#e8d9ff;--muted:#b9a6d8;--pink:#ff9ee8;--cyan:#8bdcff;--violet:#c49aff}
+body{color:var(--ink)}
+h1,h2,h3{color:#e7c8ff;text-shadow:0 2px 18px #a35bff35}
+p,.kicker{color:var(--muted)}
+.welcome h1,.menu-card h1{background:linear-gradient(105deg,#ffd0f4 0%,#c7a6ff 48%,#91dcff 100%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}
+.menu-card .photo-tilt{opacity:1!important;filter:none!important}
+.photo-tilt{opacity:1}
+.choice{color:#ffe0fa;background:linear-gradient(115deg,#9c55d9,#5147a5);border-color:#d5a2ff55}
+.choice.alt{color:#c9eaff;background:linear-gradient(115deg,#344a78,#292b50);border-color:#8bcfff55}
+.start{color:#fff0ff}
+.back,.video-fav,.lightbox-close,.lightbox-prev,.lightbox-next,.lightbox-tools button{color:#ead5ff}
+.favorite-entry{display:block;width:100%;margin:22px 0 0;padding:13px 18px;border:1px solid #e4a5ff88;border-radius:15px;background:linear-gradient(105deg,#573b83dd,#244c70dd);color:#ffe0fb;font:800 1rem inherit;font-size:1rem;cursor:pointer;box-shadow:0 5px 18px #8d55ce22;transition:filter .18s}
+.favorite-entry:hover{filter:brightness(1.13)}
+.empty-favorites{padding:18px;border:1px dashed #a98acb66;border-radius:14px;color:#bda9d8}
+.empty-favorites[hidden]{display:none}
+.video-fav{color:#f0d8ff;background:#35234d;border-color:#bb8bdb66}
+.video-fav[aria-pressed="true"]{color:#ffe1a8;background:#583d5d;border-color:#f1b9ff}
+#main .menu-card .photo-tilt{opacity:1!important}
+@media(max-width:650px){.favorite-entry{margin-top:18px}.menu-card .photo-tilt{opacity:1!important}}
+/* Daha az efekt katmanı: düşük donanımlı telefonlarda daha akıcı */
+.ambient-bg i{mix-blend-mode:normal}
+.orb-one,.orb-two,.orb-three{filter:none!important;box-shadow:0 0 18px #ad72df44!important;will-change:auto}
+.orb-one{animation:orbOne 32s ease-in-out infinite alternate!important}
+.orb-two,.orb-three{animation:none!important}
+.light-beam,.spark-line{display:none!important;animation:none!important}
+.ambient-bg:after{display:none!important;animation:none!important}
+.ambient-bg:before{animation:none!important;opacity:.55}
+.screen,.panel,.welcome,.menu-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.video-card{transition:none}
+.video-card:hover{transform:none;box-shadow:none}
+.gallery img{transition:transform .16s ease}
+@media(prefers-reduced-motion:reduce){.orb-one{animation:none!important}}
+
 </style></head><body><div class="ambient-bg" aria-hidden="true"><i class="orb orb-one"></i><i class="orb orb-two"></i><i class="orb orb-three"></i><i class="light-beam beam-one"></i><i class="light-beam beam-two"></i><i class="light-beam beam-three"></i><i class="light-beam beam-four"></i><i class="spark-line"></i></div>
 <section class="screen" id="intro"><div class="welcome"><div class="copy"><div class="kicker">Hoş geldiniz</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><button class="start" id="enter">Siteye Giriş →</button></div><img class="photo-tilt" src="resimler/IMG_20261215_232956_715.jpg" alt=""></div></section>
-<section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
+<section class="screen" id="main"><div class="menu-card"><div class="kicker">Fotoğraf • Video</div><h1>Furkan'ın İfşaları sitesine<br>Hoş geldiniz!</h1><p>Görüntülemek istediğin bölümü seç.</p><img class="photo-tilt" src="resimler/IMG_20261215_232958_905.jpg" alt=""><button class="favorite-entry" id="openFavorites" type="button">★ Favorilerim</button><div class="choices"><button class="choice" id="openVideos">▶　Furkan İfşa 1 (Videolar)</button><button class="choice alt" id="openPhotos">▧　Furkan İfşa 2 (Fotoğraflar)</button></div></div></section>
 <section class="panel" id="videoPanel"><div class="panel-top"><h2>Videolar</h2><button class="back" data-back>← Ana menü</button></div><div class="videos"><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7667153893914119431_20261216000920.mp4" type="video/mp4"></video><h3>Video 1</h3></article><article class="video-card"><video controls playsinline preload="metadata"><source src="videolar/lv_7540643802839600437_20261216000611.mp4" type="video/mp4"></video><h3>Video 2</h3></article></div></section>
+<section class="panel" id="favoritesPanel"><div class="panel-top"><h2>Favorilerim</h2><button class="back" data-back>← Ana menü</button></div><p class="empty-favorites" id="emptyFavorites">Henüz favori video eklemedin.</p><div class="videos" id="favoriteVideos"></div></section>
 <section class="panel" id="photoPanel"><div class="panel-top"><h2>Fotoğraflar</h2><button class="back" data-back>← Ana menü</button></div><div class="gallery" id="gallery"></div></section>
 <div id="lightbox" aria-label="Fotoğraf görüntüleyici"><button class="lightbox-close" type="button" aria-label="Kapat">×</button><button class="lightbox-prev" type="button" aria-label="Önceki fotoğraf">‹</button><img alt="Büyütülmüş fotoğraf"><button class="lightbox-next" type="button" aria-label="Sonraki fotoğraf">›</button><div class="lightbox-tools"><button type="button" id="zoomOut" aria-label="Uzaklaştır">−</button><span id="photoCount"></span><button type="button" id="zoomIn" aria-label="Yakınlaştır">+</button><button type="button" id="fullScreen" aria-label="Tam ekran">⛶</button></div></div>
 <script>
 "use strict";
-const intro=document.getElementById("intro"),main=document.getElementById("main"),videoPanel=document.getElementById("videoPanel"),photoPanel=document.getElementById("photoPanel");
+const intro=document.getElementById("intro"),main=document.getElementById("main"),videoPanel=document.getElementById("videoPanel"),photoPanel=document.getElementById("photoPanel"),favoritesPanel=document.getElementById("favoritesPanel");
 function enterSite(){intro.classList.add("leaving");setTimeout(()=>{intro.style.display="none";main.style.display="grid";},620)}
 document.getElementById("enter").addEventListener("click",enterSite);
 setTimeout(()=>{if(intro.style.display!=="none")enterSite()},4200);
-function showPanel(panel){main.style.display="none";videoPanel.classList.remove("active");photoPanel.classList.remove("active");panel.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
-document.getElementById("openVideos").onclick=()=>showPanel(videoPanel);document.getElementById("openPhotos").onclick=()=>{showPanel(photoPanel);};
-document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{videoPanel.classList.remove("active");photoPanel.classList.remove("active");main.style.display="grid";window.scrollTo({top:0,behavior:"smooth"})});
+function showPanel(panel){main.style.display="none";[videoPanel,photoPanel,favoritesPanel].forEach(p=>p.classList.remove("active"));panel.classList.add("active");window.scrollTo({top:0,behavior:"auto"})}
+document.getElementById("openVideos").onclick=()=>showPanel(videoPanel);document.getElementById("openPhotos").onclick=()=>showPanel(photoPanel);document.getElementById("openFavorites").onclick=()=>{renderFavorites();showPanel(favoritesPanel)};
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{[videoPanel,photoPanel,favoritesPanel].forEach(p=>p.classList.remove("active"));main.style.display="grid";window.scrollTo({top:0,behavior:"auto"})});
 const photos=["IMG_20261116_153850.jpg","IMG_20261116_210232.jpg","IMG_20261116_210254.jpg","IMG_20261116_210308.jpg","IMG_20261116_210328.jpg","IMG_20261116_210408.jpg","IMG_20261116_210426.jpg","IMG_20261116_210443.jpg","IMG_20261215_232956_715.jpg","IMG_20261215_232958_905.jpg","IMG_20261216_002844_377.jpg"];
 const gallery=document.getElementById("gallery"),lightbox=document.getElementById("lightbox"),large=lightbox.querySelector("img");
 let currentPhoto=0,zoom=1;
@@ -360,5 +396,17 @@ document.getElementById("zoomOut").onclick=()=>{zoom=Math.max(zoom-.25,1);large.
 document.getElementById("fullScreen").onclick=()=>{if(lightbox.requestFullscreen)lightbox.requestFullscreen().catch(()=>{})};
 lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
 document.addEventListener("keydown",e=>{if(!lightbox.classList.contains("open"))return;if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")renderPhoto(currentPhoto-1);if(e.key==="ArrowRight")renderPhoto(currentPhoto+1)});
-document.querySelectorAll(".video-card").forEach((card,index)=>{const button=document.createElement("button");button.className="video-fav";button.type="button";button.textContent="☆ Favorilere ekle";button.setAttribute("aria-pressed","false");button.addEventListener("click",()=>{const active=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(active));button.textContent=active?"★ Favorilerde":"☆ Favorilere ekle"});card.append(button)});
+const videoSources=["videolar/lv_7667153893914119431_20261216000920.mp4","videolar/lv_7540643802839600437_20261216000611.mp4"];
+const favoriteVideos=document.getElementById("favoriteVideos"),emptyFavorites=document.getElementById("emptyFavorites");
+let favoriteIds=[];try{favoriteIds=JSON.parse(localStorage.getItem("furkanFavoriteVideos")||"[]");if(!Array.isArray(favoriteIds))favoriteIds=[]}catch(_){favoriteIds=[]}
+function saveFavorites(){try{localStorage.setItem("furkanFavoriteVideos",JSON.stringify(favoriteIds))}catch(_){}}
+function renderFavorites(){
+ favoriteVideos.replaceChildren();
+ const selected=videoSources.map((src,index)=>({src,index})).filter(v=>favoriteIds.includes(v.index));
+ emptyFavorites.hidden=selected.length>0;
+ selected.forEach(v=>{const card=document.createElement("article"),video=document.createElement("video"),source=document.createElement("source"),title=document.createElement("h3"),remove=document.createElement("button");card.className="video-card";video.controls=true;video.playsInline=true;video.preload="none";source.src=v.src;source.type="video/mp4";video.append(source);title.textContent="Video "+(v.index+1);remove.className="video-fav";remove.type="button";remove.textContent="★ Favorilerden çıkar";remove.onclick=()=>{favoriteIds=favoriteIds.filter(id=>id!==v.index);saveFavorites();syncFavoriteButtons();renderFavorites()};card.append(video,title,remove);favoriteVideos.append(card)});
+}
+function syncFavoriteButtons(){document.querySelectorAll(".video-card").forEach((card,index)=>{const button=card.querySelector(".video-fav");if(!button)return;const active=favoriteIds.includes(index);button.setAttribute("aria-pressed",String(active));button.textContent=active?"★ Favorilerde":"☆ Favorilere ekle"})}
+document.querySelectorAll("#videoPanel .video-card").forEach((card,index)=>{const button=document.createElement("button");button.className="video-fav";button.type="button";button.addEventListener("click",()=>{favoriteIds=favoriteIds.includes(index)?favoriteIds.filter(id=>id!==index):[...favoriteIds,index];saveFavorites();syncFavoriteButtons()});card.append(button)});
+syncFavoriteButtons();
 </script></body></html>
