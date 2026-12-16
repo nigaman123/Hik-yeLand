@@ -54,11 +54,11 @@ export default {
     if (path === "/api/media" && request.method === "POST") {
       const form = await request.formData(), file = form.get("file");
       if (!(file instanceof File) || !file.size || file.size > 250*1024*1024) return json({error:"Dosya boş veya 250 MB sınırını aşıyor"},400);
-      if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) return json({error:"Yalnızca JPG, PNG, WEBP ve GIF fotoğrafları yüklenebilir"},415);
+      if (!/^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime))$/.test(file.type)) return json({error:"JPG, PNG, WEBP, GIF, MP4, WEBM veya MOV dosyası yüklenebilir"},415);
       const id = crypto.randomUUID(), key = "media/"+id+"-"+safeName(file.name);
       await env.MEDIA_BUCKET.put(key,file.stream(),{httpMetadata:{contentType:file.type}});
       const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
-      const item = {id,key,title:String(form.get("title")||file.name).slice(0,120),type:"photo",createdAt:new Date().toISOString()};
+      const item = {id,key,title:String(form.get("title")||file.name).slice(0,120),type:file.type.startsWith("video/")?"video":"photo",createdAt:new Date().toISOString()};
       items.push(item); await writeJson(env.MEDIA_BUCKET,"data/media.json",items);
       return json({item},201);
     }
@@ -66,7 +66,6 @@ export default {
       const id = decodeURIComponent(path.slice("/api/media/".length));
       const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
       const index = items.findIndex(x=>x.id===id); if (index < 0) return json({error:"İçerik bulunamadı"},404);
-      if (items[index].type === "video") return json({error:"Videolar yönetim panelinden düzenlenemez"},403);
       const body = await request.json().catch(()=>({}));
       if (typeof body.title === "string") items[index].title = body.title.slice(0,120);
       if (typeof body.cover === "string") items[index].cover = body.cover.slice(0,500);
@@ -78,7 +77,6 @@ export default {
       const id = decodeURIComponent(path.slice("/api/media/".length));
       const items = await readJson(env.MEDIA_BUCKET,"data/media.json",[]);
       const item = items.find(x=>x.id===id); if (!item) return json({error:"İçerik bulunamadı"},404);
-      if (item.type === "video") return json({error:"Videolar yönetim panelinden silinemez"},403);
       await env.MEDIA_BUCKET.delete(item.key);
       await writeJson(env.MEDIA_BUCKET,"data/media.json",items.filter(x=>x.id!==id));
       return json({ok:true});
