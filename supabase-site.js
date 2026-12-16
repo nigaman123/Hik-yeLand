@@ -3,7 +3,7 @@
 const SUPABASE_URL = "https://oltmeoiygsrteeqzwhie.supabase.co";
 const SUPABASE_KEY = "sb_publishable_X3o2bh6SAQ3F2SsW_9rcIg_kSvp_FoB";
 const css = `
-#hl-admin-open{position:absolute;top:14px;right:14px;z-index:5;border:1px solid #9b5de5;background:#171126eF;color:#fff;border-radius:30px;padding:10px 14px;font-weight:800;box-shadow:0 5px 18px #0006}
+#hl-admin-open{position:absolute;top:14px;right:14px;z-index:5;border:1px solid #9b5de5;background:#171126eF;color:#fff;border-radius:30px;padding:10px 14px;font-weight:800;box-shadow:0 5px 18px #0006}#hl-admin-open.hl-maintenance-admin{position:fixed;top:14px;right:14px;z-index:101}
 #hl-admin-layer{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:14px;background:#05030deF;overflow:auto}
 #hl-admin-layer.open{display:grid}
 #hl-admin-box{width:min(720px,100%);max-height:94vh;overflow:auto;background:#171126;color:#fff;border:1px solid #9b5de5;border-radius:20px;padding:18px;box-shadow:0 20px 80px #000b}
