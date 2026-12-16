@@ -1,53 +1,77 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101014"><title>Furkan'ın Galerisi</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11111a">
+<title>Video ve Fotoğraf Galerisi</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;color:#fff;background:radial-gradient(ellipse at 50% 0%,#38234b,#17131f 48%,#0d0d12)}
-main{width:min(100%,820px)}.panel{padding:clamp(22px,5vw,44px);border:1px solid #ffffff22;border-radius:26px;background:#ffffff0b;box-shadow:0 24px 80px #0008}
-.eyebrow{color:#d3a8ff;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:clamp(2rem,7vw,3.3rem);margin:12px 0}.sub,.hint{color:#c4bfce}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;color:#f7f4ff;background:radial-gradient(ellipse at 50% 0%,#433064 0,#1c1928 48%,#0c0c12 100%)}
+main{width:min(100%,900px)}
+.panel{padding:clamp(22px,5vw,46px);border:1px solid #ffffff24;border-radius:26px;background:#ffffff0b;box-shadow:0 24px 80px #0008;backdrop-filter:blur(14px)}
+.eyebrow{color:#c9a6ff;font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.08;margin:14px 0}
+.sub,.hint{color:#c7c2d1;line-height:1.6}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
-button{border:0;border-radius:15px;padding:17px 16px;min-height:58px;color:white;font-size:1rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#9b55e8,#6334b7)}
-button.secondary{background:linear-gradient(135deg,#393642,#24222d);border:1px solid #ffffff24}
-.view{display:none}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.top h2{margin:0}.back{background:#ffffff18;border:1px solid #ffffff25;padding:12px 16px;min-height:44px}
-video{display:block;width:100%;max-height:72vh;background:#000;border-radius:16px;border:1px solid #ffffff25}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
-.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;background:#201d28;border:1px solid #ffffff22}
-.hint{font-size:.88rem;margin:14px 0 0}
-@media(max-width:560px){.choices{grid-template-columns:1fr}.top{align-items:stretch;flex-direction:column}.back{width:100%}}
-</style></head>
-<body><main>
+button{border:1px solid #ffffff20;border-radius:16px;padding:18px 16px;min-height:60px;color:white;font:700 1rem inherit;cursor:pointer;background:linear-gradient(135deg,#9858dc,#6136a8);transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+button.secondary{background:linear-gradient(135deg,#393542,#24212d)}
+button:focus-visible{outline:3px solid #d7baff;outline-offset:3px}
+.view[hidden]{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.top h2{margin:0;font-size:1.5rem}
+.back{min-height:44px;padding:12px 16px;background:#ffffff18}
+.placeholder{min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed #ffffff35;border-radius:18px;background:#0002;color:#d0c9dc}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.hint{font-size:.88rem;margin:16px 0 0}
+@media(max-width:560px){body{padding:14px}.choices{grid-template-columns:1fr}.top{align-items:stretch;flex-direction:column}.back{width:100%}}
+</style>
+</head>
+<body>
+<main>
 <section class="panel" id="home">
-<div class="eyebrow">Fotoğraf ve video galerisi</div><h1>Furkan'ın Galerisi</h1>
+<div class="eyebrow">Kişisel medya alanı</div>
+<h1>Video ve Fotoğraf Galerisi</h1>
 <p class="sub">Görüntülemek istediğin bölümü seç.</p>
 <div class="choices">
-<button id="videos">Furkan Videoları</button>
-<button class="secondary" id="photos">Furkan Fotoğrafları</button>
+<button id="openVideos" type="button">Videolar</button>
+<button class="secondary" id="openPhotos" type="button">Fotoğraflar</button>
 </div>
-<p class="hint">Yalnızca paylaşılmasına izin verilen içerikler eklenmelidir.</p>
+<p class="hint">Yalnızca paylaşılmasına açıkça izin verilmiş içerikleri ekleyin.</p>
 </section>
-<section class="panel view" id="videoView" aria-label="Furkan videoları">
-<div class="top"><h2>Furkan Videoları</h2><button class="back" data-back>← Ana sayfaya dön</button></div>
-<video id="player" controls playsinline preload="metadata">
-<source src="furkan-video.mp4" type="video/mp4">
-Tarayıcın video oynatmayı desteklemiyor.
-</video>
-<p class="hint">Video dosyası depoya eklendiğinde burada oynatılacak; orijinal ses ve görüntü korunur.</p>
+<section class="panel view" id="videoView" aria-label="Videolar" hidden>
+<div class="top"><h2>Videolar</h2><button class="back" type="button" data-back>← Ana sayfaya dön</button></div>
+<div class="placeholder">Henüz yayınlanmaya uygun bir video eklenmedi.</div>
 </section>
-<section class="panel view" id="photoView" aria-label="Furkan fotoğrafları">
-<div class="top"><h2>Furkan Fotoğrafları</h2><button class="back" data-back>← Ana sayfaya dön</button></div>
+<section class="panel view" id="photoView" aria-label="Fotoğraflar" hidden>
+<div class="top"><h2>Fotoğraflar</h2><button class="back" type="button" data-back>← Ana sayfaya dön</button></div>
 <div class="gallery" id="gallery"></div>
-<p class="hint" id="empty">Henüz fotoğraf eklenmedi. İzinli fotoğraflar eklendikçe burada görünecek.</p>
+<div class="placeholder" id="empty">Henüz fotoğraf eklenmedi.</div>
 </section>
 </main>
 <script>
-const home=document.getElementById('home'),videoView=document.getElementById('videoView'),photoView=document.getElementById('photoView'),player=document.getElementById('player');
-function show(view){home.style.display='none';videoView.style.display='none';photoView.style.display='none';view.style.display='block';}
-document.getElementById('videos').addEventListener('click',()=>{show(videoView);player.currentTime=0;player.play().catch(()=>{});});
-document.getElementById('photos').addEventListener('click',()=>show(photoView));
-document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{player.pause();player.currentTime=0;videoView.style.display='none';photoView.style.display='none';home.style.display='block';}));
-</script></body></html>
+"use strict";
+const home=document.getElementById("home");
+const videoView=document.getElementById("videoView");
+const photoView=document.getElementById("photoView");
+function show(view){
+  home.hidden=true;
+  videoView.hidden=true;
+  photoView.hidden=true;
+  view.hidden=false;
+}
+document.getElementById("openVideos").addEventListener("click",()=>show(videoView));
+document.getElementById("openPhotos").addEventListener("click",()=>show(photoView));
+document.querySelectorAll("[data-back]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    videoView.hidden=true;
+    photoView.hidden=true;
+    home.hidden=false;
+  });
+});
+</script>
+</body>
+</html>
